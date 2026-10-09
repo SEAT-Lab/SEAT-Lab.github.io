@@ -20,11 +20,12 @@ This repository hosts a static lab website built with HTML, CSS, and JavaScript.
 ## Quick start (local preview)
 
 ```bash
-# From repo root — Python 3
-python local-support/local_server.py
+python -m http.server 8080
 ```
 
-The server opens `http://localhost:8080` by default.
+Run that from the repo root, then open `http://localhost:8080` in a browser.
+
+Remember to full refresh the browser to see any new changes you made, ctrl + shft + r, in firefox as an example.
 
 ## Branching and publishing
 
@@ -47,6 +48,16 @@ A scheduled workflow also syncs `main` → `publish` every two months when new c
 
 - [Site Development Guide](docs/Site_Development.md) — repo structure, workflows, and how to change the site
 - [Editing Cards](docs/Editing_Document.md) — adding and editing people, publications, projects, and other cards
+
+## AI use
+
+Generative AI assisted development of this website. The tools used most were Grok, in Cursor IDE, and Claude Code. They were used to help draft and revise HTML, CSS, JavaScript, and documentation. Results were reviewed and checked by lab members.
+
+Citations follow [Purdue Libraries guidance on citing generative AI](https://guides.lib.purdue.edu/c.php?g=1371380&p=10135074) (APA, citing the tool generally):
+
+SpaceXAI. (2026). Grok [Large language model]. https://x.ai/grok
+
+Anthropic. (2026). Claude Code [Large language model]. https://claude.com/
 
 ## Contact
 
