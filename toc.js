@@ -2,7 +2,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const floatingTOC = document.querySelector('.floating-toc');
     const toggleButton = document.querySelector('.toc-toggle');
-    const closeButton = document.querySelector('.toc-close');
     const tocPanel = document.querySelector('.toc-panel');
     const tocLinks = document.querySelectorAll('.toc-link');
     const sections = document.querySelectorAll('section[id], .year-section[id]');
@@ -95,13 +94,6 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleButton.setAttribute('aria-label', 
             isExpanded ? 'Close table of contents' : 'Open table of contents'
         );
-        
-        // Add focus trap if expanded
-        if (isExpanded) {
-            setTimeout(() => {
-                closeButton.focus();
-            }, 100);
-        }
     }
     
     // Close TOC function
@@ -158,10 +150,6 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleButton.addEventListener('click', toggleTOC);
     }
     
-    if (closeButton) {
-        closeButton.addEventListener('click', closeTOC);
-    }
-    
     // Add scroll event listener with throttling for better performance
     window.addEventListener('scroll', handleScroll, { passive: true });
     
@@ -184,10 +172,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = this.getAttribute('href').substring(1);
             smoothScrollTo(targetId);
             
-            // Close TOC after navigation on mobile
-            if (window.innerWidth <= 768) {
-                setTimeout(closeTOC, 300);
-            }
+            // Close TOC after navigation so it does not cover the list
+            setTimeout(closeTOC, 300);
         });
         
     });

@@ -142,18 +142,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 300);
     }
 
-    let resizeTimer;
-    window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-            if (!window.location.hash) return;
-            const targetElement = document.querySelector(window.location.hash);
-            if (targetElement) {
-                scrollToElement(targetElement, false);
-            }
-        }, 250);
-    });
-
     function updateProgressBar() {
         const progressBar = document.getElementById('progress-bar');
         if (!progressBar) return;
@@ -263,14 +251,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         initializeProjectCollapseStates();
 
-        let projectResizeTimer;
-        window.addEventListener('resize', function () {
-            clearTimeout(projectResizeTimer);
-            projectResizeTimer = setTimeout(
-                initializeProjectCollapseStates,
-                100
-            );
-        });
+        // Reset only when crossing the mobile breakpoint. Phones also fire
+        // resize when the address bar hides, which must not close open cards.
+        window
+            .matchMedia('(max-width: 768px)')
+            .addEventListener('change', initializeProjectCollapseStates);
     }
 
     // Homepage: highlight section in sticky nav while scrolling

@@ -32,6 +32,28 @@
         return !!(content && content.style.maxHeight && content.style.maxHeight !== '0px');
     }
 
+    // Same as setYearExpanded but without the animation, so scroll positions
+    // worked out right afterwards use the final page height.
+    function setYearExpandedInstantly(section, expanded) {
+        const content = section.querySelector('.year-content');
+        if (!content) return;
+
+        content.style.transition = 'none';
+        content.style.paddingTop = expanded ? yearPadding() : '0';
+        content.style.paddingBottom = expanded ? yearPadding() : '0';
+        setYearExpanded(section, expanded);
+        void content.offsetHeight;
+        content.style.transition = '';
+    }
+
+    // Open the year a "#year-YYYY" link points to
+    function openLinkedYear(hash) {
+        const section = /^#year-\d+$/.test(hash) && document.getElementById(hash.slice(1));
+        if (!section || isYearExpanded(section)) return;
+        setYearExpandedInstantly(section, true);
+        updateCollapseAllButton();
+    }
+
     function updateCollapseAllButton() {
         const btn = document.getElementById('collapse-all-btn');
         if (!btn) return;
@@ -93,13 +115,20 @@
             document.getElementById(currentYearId) || sections[0];
 
         sections.forEach((section) => {
-            setYearExpanded(section, section === yearToExpand);
+            setYearExpandedInstantly(section, section === yearToExpand);
         });
         updateCollapseAllButton();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
         initYearSections();
+        openLinkedYear(window.location.hash);
+
+        // Capture phase: open the year before toc.js scrolls to it
+        document.addEventListener('click', function (e) {
+            const link = e.target.closest('.toc-link');
+            if (link) openLinkedYear(link.getAttribute('href'));
+        }, true);
 
         document.querySelectorAll('.year-header').forEach((header) => {
             header.addEventListener('click', function () {
