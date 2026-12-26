@@ -22,6 +22,7 @@ SEAT-Lab.github.io/
 ├── news.html               # News archive
 ├── news.txt                # News source (labeled text)
 ├── projects.html           # Projects page
+├── team.html               # Team page (unlisted: not linked, noindex)
 ├── publications.html       # Publications archive
 ├── styles.css              # Shared styles
 ├── script.js               # Shared behavior (nav, bios, projects, scroll)
@@ -103,11 +104,11 @@ You can also trigger it manually from **Actions → Scheduled Publish Sync → R
 
 | Task | Where to edit | More detail |
 |------|---------------|-------------|
-| Add a team member | `index.html` → People section | [Editing_Document.md](Editing_Document.md) |
+| Add a team member | `index.html` → People section, and `team.html` | [Editing_Document.md](Editing_Document.md) |
 | Add a publication | `publications.html` + homepage preview in `index.html` | [Editing_Document.md](Editing_Document.md) |
 | Add a project | `projects.html` + optional preview on `index.html` | [Editing_Document.md](Editing_Document.md) |
 | Update contact info | `index.html` → Contact section | Edit HTML directly |
-| Change site-wide colors/fonts | `styles.css` (`:root` variables) | Test all three pages |
+| Change site-wide colors/fonts | `styles.css` (`:root` variables) | Test every page |
 | Update sitemap dates | `sitemap.xml` | After adding/removing pages |
 
 ### Adding a publication (summary)

@@ -15,7 +15,14 @@
         if (!content || !icon) return;
 
         if (expanded) {
-            content.style.maxHeight = content.scrollHeight + 'px';
+            // scrollHeight only counts the padding applied so far, so swap in
+            // the final padding or the last card gets cut off
+            const style = getComputedStyle(content);
+            const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            const currentPadding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+            const finalPadding = 2 * parseFloat(yearPadding()) * rootSize;
+            content.style.maxHeight =
+                Math.ceil(content.scrollHeight - currentPadding + finalPadding) + 'px';
             content.style.paddingTop = yearPadding();
             content.style.paddingBottom = yearPadding();
             icon.style.transform = 'rotate(180deg)';
@@ -39,8 +46,6 @@
         if (!content) return;
 
         content.style.transition = 'none';
-        content.style.paddingTop = expanded ? yearPadding() : '0';
-        content.style.paddingBottom = expanded ? yearPadding() : '0';
         setYearExpanded(section, expanded);
         void content.offsetHeight;
         content.style.transition = '';

@@ -7,6 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const navOverlay = document.querySelector('.nav-overlay');
     const navLinks = document.querySelectorAll('.nav-links a');
 
+    // Keep the footer copyright year current
+    document.querySelectorAll('.footer-year').forEach((el) => {
+        el.textContent = new Date().getFullYear();
+    });
+
     function toggleMobileMenu() {
         const open = body.classList.toggle('menu-open');
         if (hamburger) hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');

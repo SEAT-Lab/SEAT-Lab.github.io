@@ -10,10 +10,11 @@ For repository setup, local preview, and publishing, see [Site_Development.md](S
 2. [Publications Page](#publications-page-publicationshtml)
 3. [Projects Page](#projects-page-projectshtml)
 4. [Homepage](#homepage-indexhtml)
-5. [CSS Classes Reference](#css-classes-reference)
-6. [Adding New Content](#adding-new-content)
-7. [Best Practices](#best-practices)
-8. [Troubleshooting](#troubleshooting)
+5. [Team page](#team-page-teamhtml)
+6. [CSS Classes Reference](#css-classes-reference)
+7. [Adding New Content](#adding-new-content)
+8. [Best Practices](#best-practices)
+9. [Troubleshooting](#troubleshooting)
 
 ## Card Types Overview
 
@@ -28,7 +29,8 @@ For repository setup, local preview, and publishing, see [Site_Development.md](S
 | Collaborator | `collaborator-item` | `index.html` | Always visible; no expand/collapse |
 | Research focus | `skill-category` | `index.html` | Tag groups under Research |
 | About blurb | `overview-card` | `index.html` | Lab description text |
-| Contact blocks | `contact-*-card` | `index.html` | Primary contact, links, location, hours |
+| Contact blocks | `contact-*-card` | `index.html` | Primary contact, quick links, collaboration |
+| Team page entry | `member-entry` | `team.html` | Unlisted page (not linked, hidden from search); keep in step with `index.html` |
 
 There is no shared generic `.card` wrapper. Copy an existing card of the same type and edit its content.
 
@@ -303,7 +305,35 @@ When adding a major publication, update both `publications.html` and, if it shou
 
 ### Contact section
 
-Contact uses dedicated card classes (`contact-main-card`, `contact-links-card`, `contact-location-card`, `contact-hours-card`, `contact-collaboration-card`). Edit text and links in place rather than copying from other card types.
+Contact uses dedicated card classes (`contact-main-card`, `contact-links-card`, `contact-collaboration-card`). Edit text and links in place rather than copying from other card types.
+
+### Funding section (optional)
+
+Not on the page yet. To add it, paste this above the Contact section in `index.html`:
+
+```html
+<section id="funding" class="content-section">
+    <h2><i class="fas fa-award"></i> Funding &amp; Acknowledgments</h2>
+    <div class="section-content">
+        <div class="funding-grid">
+            <div class="funding-item">
+                <div class="funding-icon"><i class="fas fa-award"></i></div>
+                <div class="funding-info">
+                    <h3>Funding Source</h3>
+                    <p class="funding-award">Award #: ...</p>
+                    <p>Description of the grant and research supported.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+```
+
+## Team page (`team.html`)
+
+This page repeats the team list from `index.html`. It is not linked from the site and is marked `noindex`, but anyone with the address can open it. When a member joins, leaves, or changes details, update both files.
+
+Only list `purdue.edu` email addresses, for current and former members. Do not publish personal addresses such as Gmail; use LinkedIn or a work website instead.
 
 ## CSS Classes Reference
 
@@ -368,5 +398,5 @@ If something still fails, compare against a similar working card in the same fil
 
 ---
 
-**Last Updated**: July 2026  
+**Last Updated**: December 2026  
 **Maintained by**: Max Chen

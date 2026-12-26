@@ -14,6 +14,7 @@ This repository hosts a static lab website built with HTML, CSS, and JavaScript.
 |------|------|-------------|
 | Home | `index.html` | Lab overview, news, team, collaborators, research, projects preview, publications preview, contact |
 | Projects | `projects.html` | Research project details |
+| Team | `team.html` | Fuller team list; unlisted (not linked, hidden from search) |
 | Publications | `publications.html` | Full publication archive by year |
 | News | `news.html` | Full news archive |
 
