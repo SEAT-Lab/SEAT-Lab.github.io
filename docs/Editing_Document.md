@@ -24,13 +24,13 @@ For repository setup, local preview, and publishing, see [Site_Development.md](S
 | Publication (homepage) | `publication-highlight-card` | `index.html` | Compact preview with year badge and `pub-tag` labels |
 | Project (full) | `project-card` | `projects.html` | Collapsible details, `tech-tag` labels |
 | Project (homepage) | `project-preview-card` | `index.html` | Short summary; links to `projects.html` |
-| Faculty / group | `person-card` | `index.html` | Team section; may contain a `researcher-list` |
-| Team member row | `researcher-item` | `index.html` | Simple name/focus, or expandable bio |
+| Faculty / group | `person-card` | `index.html`, `team.html` | Team section; may contain a `researcher-list` |
+| Team member row | `researcher-item` | `index.html`, `team.html` | Simple name/focus, or expandable bio |
 | Collaborator | `collaborator-item` | `index.html` | Always visible; no expand/collapse |
 | Research focus | `skill-category` | `index.html` | Tag groups under Research |
 | About blurb | `overview-card` | `index.html` | Lab description text |
-| Contact blocks | `contact-*-card` | `index.html` | Primary contact, quick links, collaboration |
-| Team page entry | `member-entry` | `team.html` | Unlisted page (not linked, hidden from search); keep in step with `index.html` |
+| Contact blocks | `contact-*-card` | `index.html` | Primary contact, collaboration |
+| Former member (team page) | `former-members-table` row | `team.html` | Unlisted page (not linked, hidden from search); keep in step with `index.html` |
 
 There is no shared generic `.card` wrapper. Copy an existing card of the same type and edit its content.
 
@@ -78,9 +78,9 @@ Year sections are controlled by `publications.js` (click handlers, expand/collap
             <p>Short abstract text...</p>
         </div>
         <div class="publication-keywords">
-            <span class="keyword ml">Machine Learning</span>
-            <span class="keyword acoustics">Acoustics</span>
-            <span class="keyword sensors">Sensors</span>
+            <span class="keyword">Machine Learning</span>
+            <span class="keyword">Acoustics</span>
+            <span class="keyword">Sensors</span>
         </div>
         <div class="publication-actions">
             <a href="https://doi.org/..." target="_blank" class="publication-action-btn primary">
@@ -108,47 +108,40 @@ Use `<i class="fas fa-university"></i>` in `.publication-venue` for symposium or
 
 **Default expand behavior:** Only the current calendar year opens on load. If that year section does not exist, the first year section opens instead.
 
-### Keyword color categories
+### Keywords
 
-Keywords use two classes: `keyword` plus a category slug. The visible label is the tag text, not the slug.
-
-| Slug class | Typical use |
-|------------|-------------|
-| `microfluidics` | Lab-on-chip, acoustofluidics |
-| `ml` | Machine learning, neural networks |
-| `healthcare` | Medical, hearing health |
-| `acoustics` | Acoustic analysis, electroacoustics |
-| `sensors` | Sensing, MEMS, transducers |
-| `robotics` | Robotics, automation |
-
-Example: `<span class="keyword ml">Deep Neural Networks</span>`
+Each keyword is a plain tag: `<span class="keyword">Deep Neural Networks</span>`. All keywords look the same, so no category class is needed.
 
 ## Projects Page (`projects.html`)
 
 Project cards collapse via `script.js`. Copy an existing `.project-card` and edit content.
 
 ```html
-<div class="project-card featured">
+<div class="project-card">
     <div class="project-collapsible-header">
         <div class="project-header">
             <h3>Project Title</h3>
         </div>
-        <button class="project-collapse-btn" aria-label="Toggle project details">
+        <button class="project-collapse-btn" aria-label="Toggle project details" aria-expanded="true">
             <i class="fas fa-chevron-down"></i>
         </button>
     </div>
     <p>Short summary visible when collapsed...</p>
 
     <div class="project-details">
-        <h4><i class="fas fa-microscope"></i> Research Objectives</h4>
-        <ul>
-            <li>Objective 1</li>
-        </ul>
-        <h4><i class="fas fa-tools"></i> Methodology</h4>
-        <ul>
-            <li>Method 1</li>
-        </ul>
-        <!-- Other h4 blocks are fine (e.g. System Features, Publications) -->
+        <div>
+            <h4><i class="fas fa-microscope"></i> Research Objectives</h4>
+            <ul>
+                <li>Objective 1</li>
+            </ul>
+        </div>
+        <div>
+            <h4><i class="fas fa-tools"></i> Methodology</h4>
+            <ul>
+                <li>Method 1</li>
+            </ul>
+        </div>
+        <!-- Other groups are fine (e.g. System Features, Publications) -->
     </div>
 
     <div class="project-tech">
@@ -158,9 +151,8 @@ Project cards collapse via `script.js`. Copy an existing `.project-card` and edi
 </div>
 ```
 
-- Use `featured` on cards you want highlighted.
-- Use `primary` on one or two main `tech-tag` entries.
-- `.project-details` may include custom `<h4>` sections and `.project-links` with `.project-link-btn` where needed.
+- Each group in `.project-details` goes in its own `<div>` with an `<h4>`; the groups sit side by side when there is room.
+- `.project-details` may also include `.project-links` with `.project-link-btn` where needed.
 
 ## Homepage (`index.html`)
 
@@ -186,7 +178,9 @@ Faculty entries use a full `.person-card` with name, title, description, and lin
 
 ### Students and alumni (`researcher-item`)
 
-Grouped inside a `.person-card` → `.researcher-list`. Use one of two patterns:
+Grouped inside a `.person-card` → `.researcher-list`. Add `wide-card` to a group's card (`person-card wide-card`) to give it the full row; Graduate Students uses it because it is the longest list. People in a wide card, and collaborators, are placed three across when their number divides by three and two across otherwise, so no layout edits are needed when someone joins or leaves.
+
+Use one of two patterns:
 
 **Simple entry** (name and role only):
 
@@ -222,6 +216,25 @@ Grouped inside a `.person-card` → `.researcher-list`. Use one of two patterns:
 ```
 
 Toggle behavior is handled by `script.js`. Only add a `.researcher-toggle` when there is extra detail worth hiding.
+
+**Former member** (inside `.researcher-list.names-list`): the Former Lab Members card starts closed (`collapsible-card collapsed`) and opens to a list of names. A click on a name opens that person's details, one person at a time. Every former member needs the toggle, and the role line goes inside `.researcher-details`:
+
+```html
+<div class="researcher-item">
+    <div class="researcher-header">
+        <div class="researcher-basic-info">
+            <p class="person-name">Former Member</p>
+        </div>
+        <button class="researcher-toggle" aria-label="Details for Former Member" aria-expanded="false">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+    </div>
+    <div class="researcher-details">
+        <p class="person-focus">B.S. Degree, May 2025 - Current job</p>
+        <p class="person-description">Bio paragraph (optional)...</p>
+    </div>
+</div>
+```
 
 ### Collaborators (`collaborator-item`)
 
@@ -305,7 +318,7 @@ When adding a major publication, update both `publications.html` and, if it shou
 
 ### Contact section
 
-Contact uses dedicated card classes (`contact-main-card`, `contact-links-card`, `contact-collaboration-card`). Edit text and links in place rather than copying from other card types.
+Contact uses dedicated card classes (`contact-main-card`, `contact-collaboration-card`). Edit text and links in place rather than copying from other card types.
 
 ### Funding section (optional)
 
@@ -333,6 +346,9 @@ Not on the page yet. To add it, paste this above the Contact section in `index.h
 
 This page repeats the team list from `index.html`. It is not linked from the site and is marked `noindex`, but anyone with the address can open it. When a member joins, leaves, or changes details, update both files.
 
+- **Current members** use the same `person-card` and `researcher-item` markup as the homepage, except that bios always show (no toggle button). In the Graduate Students card, a person with a `person-description` gets a full row.
+- **Former members** are rows in `.former-members-table`. If the current position is unknown, use `<td class="no-position">—</td>`, which is hidden on phones.
+
 Only list `purdue.edu` email addresses, for current and former members. Do not publish personal addresses such as Gmail; use LinkedIn or a work website instead.
 
 ## CSS Classes Reference
@@ -354,12 +370,13 @@ Only list `purdue.edu` email addresses, for current and former members. Do not p
 - `.collaborator-category`, `.collaborator-item`, `.collaborator-details`
 - `.skill-category`, `.skill-tag`, `.overview-card`
 - `.project-preview-card`, `.publication-highlight-card`, `.pub-tag`
-- `.contact-main-card`, `.contact-links-card`, and related contact classes
+- `.contact-main-card`, `.contact-collaboration-card`, and related contact classes
 
 ### State classes (applied by JavaScript)
 
 - `.researcher-item.expanded` — open bio on homepage
 - `.project-card.expanded` / `.project-card.collapsed` — project detail visibility on `projects.html`
+- `.year-section.expanded` — open year on `publications.html`
 
 ## Adding New Content
 
@@ -380,7 +397,7 @@ Only list `purdue.edu` email addresses, for current and former members. Do not p
 ## Best Practices
 
 - Copy from live cards instead of using generic templates.
-- Match tag conventions: `keyword` + slug on the publications page, `pub-tag` on homepage highlights, `tech-tag` on projects.
+- Match tag conventions: `keyword` on the publications page, `pub-tag` on homepage highlights, `tech-tag` on projects.
 - After editing publications, reload `publications.html` and confirm year counts and expand/collapse behavior.
 
 ## Troubleshooting

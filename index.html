@@ -40,11 +40,12 @@
         }
         
         header {
-            background: linear-gradient(160deg, rgba(142, 111, 62, 0.92) 0%, rgba(26, 26, 26, 0.94) 58%, #111 100%);
+            background: #1a1a1a;
             color: white;
-            text-align: center;
-            padding: 5rem 1.5rem 2.5rem;
+            text-align: left;
+            padding: calc(60px + 2rem) 1.5rem 1.75rem;
             margin-top: -60px;
+            border-bottom: 3px solid var(--primary-color);
         }
         
         .skill-category, .project-card, .overview-card {
@@ -53,24 +54,9 @@
             border-radius: var(--border-radius-lg);
             padding: 1.5rem;
             box-shadow: var(--shadow-md);
-            margin-bottom: 1rem;
         }
-        
-        .contact-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: white;
-            text-decoration: none;
-            padding: 0.75rem 1.25rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            margin: 0.5rem;
-            font-weight: 500;
-        }
-        
     </style>
-    <link rel="stylesheet" href="styles.css?v=2026.9.25">
+    <link rel="stylesheet" href="styles.css?v=2026.12.26.3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -94,14 +80,6 @@
                 <h1>SEAT-Lab @ Purdue</h1>
                 <p class="subtitle">Sensor, Electro-Acoustics Technology Laboratory</p>
                 <p class="subtitle-secondary">Purdue University · West Lafayette</p>
-                <div class="hero-actions">
-                    <a href="publications.html" class="contact-link">
-                        <i class="fas fa-file-alt"></i> Publications
-                    </a>
-                    <a href="#contact" class="contact-link">
-                        <i class="fas fa-envelope"></i> Contact
-                    </a>
-                </div>
             </div>
         </div>
     </header>
@@ -126,9 +104,6 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
-        <div class="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
-        </div>
     </nav>
     
     <div class="nav-overlay"></div>
@@ -144,24 +119,6 @@
                     <p>
                         Our multidisciplinary research spans hearing mechanics, future healthcare applications, MEMS technology, electromagnetics, acoustics, and embedded IoT systems, bridging computer, electrical, and mechanical engineering.
                     </p>
-                </div>
-                <div class="lab-stats-bar">
-                    <div class="stat-item">
-                        <span class="stat-number">20+</span>
-                        <span class="stat-label">Publications</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">8</span>
-                        <span class="stat-label">Researchers</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Active Projects</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">3</span>
-                        <span class="stat-label">Research Areas</span>
-                    </div>
                 </div>
             </div>
         </section>
@@ -311,7 +268,7 @@
                     </div>
                     
                     <!-- Graduate Students -->
-                    <div class="person-card">
+                    <div class="person-card wide-card">
                         <div class="person-info">
                             <h3>Graduate Students</h3>
                             <div class="researcher-list">
@@ -390,26 +347,27 @@
                     </div>
                     
                     <!-- Former Lab Members -->
-                    <div class="person-card collapsible-card collapsed">
+                    <div class="person-card wide-card collapsible-card collapsed">
                         <div class="person-info">
                             <div class="person-card-header">
                                 <h3>Former Lab Members</h3>
-                                <button class="person-card-toggle" aria-label="Toggle former members list" aria-expanded="false">
+                                <button class="person-card-toggle" aria-label="Show former lab members" aria-expanded="false">
                                     <i class="fas fa-chevron-down"></i>
                                 </button>
                             </div>
-                            <div class="researcher-list">
+                            <!-- Names only; a click opens that person's details -->
+                            <div class="researcher-list names-list">
                                 <div class="researcher-item">
                                     <div class="researcher-header">
                                         <div class="researcher-basic-info">
                                             <p class="person-name">Sabatus Djordje</p>
-                                            <p class="person-focus">Visiting Scholar – B.S. Electrical Engineering, University of Belgrade</p>
                                         </div>
-                                        <button class="researcher-toggle" aria-label="Toggle details" aria-expanded="false">
+                                        <button class="researcher-toggle" aria-label="Details for Sabatus Djordje" aria-expanded="false">
                                             <i class="fas fa-chevron-down"></i>
                                         </button>
                                     </div>
                                     <div class="researcher-details">
+                                        <p class="person-focus">Visiting Scholar – B.S. Electrical Engineering, University of Belgrade</p>
                                         <p class="person-description">
                                             Sabatus is a senior student in Electrical Engineering, specializing in Signals and Systems at the University of Belgrade, and a visiting scholar in the SEAT Lab at Purdue University. His work focuses on data analysis and visualization to uncover hearing health disparities across the United States. He investigates hearing health trends and contributes to shaping evidence-based public health recommendations.
                                         </p>
@@ -421,28 +379,55 @@
                                     </div>
                                 </div>
                                 <div class="researcher-item">
-                                    <p class="person-name">Kevin Kim</p>
-                                    <p class="person-focus">BS Student in Computer Engineering Technology</p>
+                                    <div class="researcher-header">
+                                        <div class="researcher-basic-info">
+                                            <p class="person-name">Kevin Kim</p>
+                                        </div>
+                                        <button class="researcher-toggle" aria-label="Details for Kevin Kim" aria-expanded="false">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                    <div class="researcher-details">
+                                        <p class="person-focus">BS Student in Computer Engineering Technology</p>
+                                    </div>
                                 </div>
                                 <div class="researcher-item">
-                                    <p class="person-name">Keisuke Alexander Nakamura</p>
-                                    <p class="person-focus">BS Student in Computer Science</p>
+                                    <div class="researcher-header">
+                                        <div class="researcher-basic-info">
+                                            <p class="person-name">Keisuke Alexander Nakamura</p>
+                                        </div>
+                                        <button class="researcher-toggle" aria-label="Details for Keisuke Alexander Nakamura" aria-expanded="false">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                    <div class="researcher-details">
+                                        <p class="person-focus">BS Student in Computer Science</p>
+                                    </div>
                                 </div>
                                 <div class="researcher-item">
-                                    <p class="person-name">Jungjoo You</p>
-                                    <p class="person-focus">MS Student in Engineering Technology (Co-supervised with Dr. Zhang)</p>
+                                    <div class="researcher-header">
+                                        <div class="researcher-basic-info">
+                                            <p class="person-name">Jungjoo You</p>
+                                        </div>
+                                        <button class="researcher-toggle" aria-label="Details for Jungjoo You" aria-expanded="false">
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                    <div class="researcher-details">
+                                        <p class="person-focus">MS Student in Engineering Technology (Co-supervised with Dr. Zhang)</p>
+                                    </div>
                                 </div>
                                 <div class="researcher-item">
                                     <div class="researcher-header">
                                         <div class="researcher-basic-info">
                                             <p class="person-name">Therese B Malinowski</p>
-                                            <p class="person-focus">MS Student in Mechanical Engineering Technology (Co-supervised with Dr. French)</p>
                                         </div>
-                                        <button class="researcher-toggle" aria-label="Toggle details" aria-expanded="false">
+                                        <button class="researcher-toggle" aria-label="Details for Therese B Malinowski" aria-expanded="false">
                                             <i class="fas fa-chevron-down"></i>
                                         </button>
                                     </div>
                                     <div class="researcher-details">
+                                        <p class="person-focus">MS Student in Mechanical Engineering Technology (Co-supervised with Dr. French)</p>
                                         <p class="person-description">
                                             Therese is a master's student in Mechanical Engineering Technology, conducting research in structural acoustics under the supervision of Dr. Mark French, in collaboration with Dr. Kim. She previously graduated with distinction from Purdue University with two bachelor's degrees, in aerospace engineering and music technology. Currently, she is an engineering consultant with Purdue Technical Assistance Program in Manufacturing Engineering Partnerships, serving Indiana industries. Her research focuses on the spectral design of orchestral chime instruments.
                                         </p>
@@ -459,17 +444,17 @@
                                         </div>
                                     </div>
                                 </div>
-                                 <div class="researcher-item">
+                                <div class="researcher-item">
                                     <div class="researcher-header">
                                         <div class="researcher-basic-info">
                                             <p class="person-name">Nicolas Wacyk</p>
-                                            <p class="person-focus">M.S. Engineering Technology, May 2025, B.S. Audio Engineering Technology, May 2023 - Product Design Engineer at PUI Audio</p>
                                         </div>
-                                        <button class="researcher-toggle" aria-label="Toggle details" aria-expanded="false">
+                                        <button class="researcher-toggle" aria-label="Details for Nicolas Wacyk" aria-expanded="false">
                                             <i class="fas fa-chevron-down"></i>
                                         </button>
                                     </div>
                                     <div class="researcher-details">
+                                        <p class="person-focus">M.S. Engineering Technology, May 2025, B.S. Audio Engineering Technology, May 2023 - Product Design Engineer at PUI Audio</p>
                                         <p class="person-description">
                                             Nick earned his Master of Science in Engineering Technology from Purdue University in May 2025. He also holds a Bachelor’s degree in Audio Engineering Technology from Purdue. His graduate research, supervised by Dr. Walter Daniel Leon-Salas with support from Dr. Kim, focused on implementing animal vocalization classification on low-power FPGA hardware. He also compared the performance of several deep learning models for the task of classifying musical instruments present in audio, which was presented and published at IEEE TENCON 2024 in Singapore. Nick is currently a Product Design Engineer at PUI Audio, where he develops demo and evaluation boards and leads efforts to introduce new components—including speakers, microphones, and sensors—into the company’s product portfolio.
                                         </p>
@@ -487,13 +472,13 @@
                                     <div class="researcher-header">
                                         <div class="researcher-basic-info">
                                             <p class="person-name">Akshat Shrivastava</p>
-                                            <p class="person-focus">B.S. Robotics Engineering Technology, May 2025 - Robotics Engineer at Foundation Robotics</p>
                                         </div>
-                                        <button class="researcher-toggle" aria-label="Toggle details" aria-expanded="false">
+                                        <button class="researcher-toggle" aria-label="Details for Akshat Shrivastava" aria-expanded="false">
                                             <i class="fas fa-chevron-down"></i>
                                         </button>
                                     </div>
                                     <div class="researcher-details">
+                                        <p class="person-focus">B.S. Robotics Engineering Technology, May 2025 - Robotics Engineer at Foundation Robotics</p>
                                         <p class="person-description">
                                             Akshat graduated from Purdue University in May 2025 with a major in Robotics Technology. His work at SEAT lab focused on vibration detection and damping, where he built a test bench with sensors and actuators to study vibration behavior. He also worked on other robotic projects during his time at Purdue. Akshat gained industry experience at Tesla and Cummins. He is now working in San Francisco at Foundation Robotics as a Robotics Engineer.
                                         </p>
@@ -511,13 +496,13 @@
                                     <div class="researcher-header">
                                         <div class="researcher-basic-info">
                                             <p class="person-name">Tobias Yoo</p>
-                                            <p class="person-focus">B.S. Electrical and Audio Engineering Technology, May 2024 - Embedded Software Engineer at BAE Systems</p>
                                         </div>
-                                        <button class="researcher-toggle" aria-label="Toggle details" aria-expanded="false">
+                                        <button class="researcher-toggle" aria-label="Details for Tobias Yoo" aria-expanded="false">
                                             <i class="fas fa-chevron-down"></i>
                                         </button>
                                     </div>
                                     <div class="researcher-details">
+                                        <p class="person-focus">B.S. Electrical and Audio Engineering Technology, May 2024 - Embedded Software Engineer at BAE Systems</p>
                                         <p class="person-description">
                                             Tobi graduated with a degree in Electrical and Audio Engineering Technology in May of 2024. His work at SEAT Lab involved collecting rudimentary test data with earphones with various acoustic loads, data parsing, and visualization. At Purdue, he focused on digital electronics and signal processing. He now works at BAE Systems Inc. as an Embedded Software Engineer.
                                         </p>
@@ -806,7 +791,7 @@
         <section id="contact" class="content-section">
             <h2><i class="fas fa-address-card"></i> Contact Us</h2>
             <div class="section-content">
-                <!-- Primary Contact Methods - Asymmetrical Layout -->
+                <!-- Two cards side by side; stacked on small screens -->
                 <div class="contact-primary-grid">
                     <!-- Main Contact Card -->
                     <div class="contact-main-card">
@@ -825,55 +810,11 @@
                                     <span>Email</span>
                                     <small>kim4147@purdue.edu</small>
                                 </a>
-                                <a href="tel:+17654962676" class="contact-action-btn">
-                                    <i class="fas fa-phone"></i>
-                                    <span>Call</span>
-                                    <small>+1 (765) 496-2676</small>
-                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Quick Links Card -->
-                    <div class="contact-links-card">
-                        <div class="contact-card-header">
-                            <i class="fas fa-link"></i>
-                            <h3>Quick Links</h3>
-                        </div>
-                        <div class="contact-links-grid">
-                            <a href="https://github.com/SEAT-Lab" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                                <i class="fab fa-github"></i>
-                                <div>
-                                    <strong>GitHub</strong>
-                                    <span>Research repositories</span>
-                                </div>
-                            </a>
-                            <a href="https://polytechnic.purdue.edu/profile/kim4147" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                                <i class="fas fa-university"></i>
-                                <div>
-                                    <strong>Purdue Profile</strong>
-                                    <span>Faculty page</span>
-                                </div>
-                            </a>
-                            <a href="https://www.noorikim.com/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                                <i class="fas fa-globe"></i>
-                                <div>
-                                    <strong>Personal Website</strong>
-                                    <span>Dr. Kim's site</span>
-                                </div>
-                            </a>
-                            <a href="https://scholar.google.com/citations?user=SK79ZnoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <div>
-                                    <strong>Google Scholar</strong>
-                                    <span>Citations &amp; publications</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-info-grid">
+                    <!-- Collaboration and Student Opportunities Card -->
                     <div class="contact-collaboration-card">
                         <div class="collaboration-content">
                             <div class="collaboration-text">
@@ -941,12 +882,12 @@
                 </div>
                 <p class="footer-affil">School of Engineering Technology<br>Purdue University</p>
                 <p class="footer-copy">&copy; 2025&ndash;<span class="footer-year">2026</span> SEAT-Lab</p>
-                <p class="footer-credit">Site by <a href="https://www.linkedin.com/in/maxchen-cky/" target="_blank" rel="noopener noreferrer">Max Chen</a></p>
+                <p class="footer-credit">Site by Max Chen</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=2026.12.26"></script>
+    <script src="script.js?v=2026.12.26.3"></script>
 </body>
 </html>
 

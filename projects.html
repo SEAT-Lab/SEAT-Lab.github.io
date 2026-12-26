@@ -37,12 +37,13 @@
             color: var(--text-primary);
         }
         
-        .page-header {
-            background: linear-gradient(160deg, rgba(142, 111, 62, 0.92) 0%, rgba(26, 26, 26, 0.94) 58%, #111 100%);
+        header {
+            background: #1a1a1a;
             color: white;
-            text-align: center;
-            padding: 4.5rem 1.5rem 2.25rem;
+            text-align: left;
+            padding: calc(60px + 2rem) 1.5rem 1.75rem;
             margin-top: -60px;
+            border-bottom: 3px solid var(--primary-color);
         }
         
         .project-card {
@@ -54,7 +55,7 @@
             margin-bottom: 0;
         }
     </style>
-    <link rel="stylesheet" href="styles.css?v=2026.9.25">
+    <link rel="stylesheet" href="styles.css?v=2026.12.26.3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,7 +73,7 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header id="top" class="page-header">
+    <header id="top">
         <div class="header-content">
             <div class="hero-text">
                 <h1>Research Projects</h1>
@@ -102,9 +103,6 @@
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
         </div>
-        <div class="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
-        </div>
     </nav>
     
     <div class="nav-overlay"></div>
@@ -114,12 +112,12 @@
             <h2><i class="fas fa-star"></i> Current Research Projects</h2>
             <div class="section-content">
                 <div class="projects-grid">
-                    <div class="project-card featured">
+                    <div class="project-card">
                         <div class="project-collapsible-header">
                             <div class="project-header">
                                 <h3>Electroacoustic Coupling Investigation</h3>
                             </div>
-                            <button class="project-collapse-btn" aria-label="Toggle project details">
+                            <button class="project-collapse-btn" aria-label="Toggle project details" aria-expanded="true">
                                 <i class="fas fa-chevron-down"></i>
                             </button>
                         </div>
@@ -129,10 +127,12 @@
                         </p>
                         
                         <div class="project-details">
-                            <h4><i class="fas fa-chart-line"></i> Expected Impact</h4>
-                            <ul>
-                                <li>Enhanced understanding of transducer behavior</li>
-                            </ul>
+                            <div>
+                                <h4><i class="fas fa-chart-line"></i> Expected Impact</h4>
+                                <ul>
+                                    <li>Enhanced understanding of transducer behavior</li>
+                                </ul>
+                            </div>
                         </div>
                         
                         <div class="project-tech">
@@ -145,12 +145,12 @@
                         </div>
                     </div>
 
-                    <div class="project-card featured">
+                    <div class="project-card">
                         <div class="project-collapsible-header">
                             <div class="project-header">
                                 <h3>Audio Impedance Measurement System</h3>
                             </div>
-                            <button class="project-collapse-btn" aria-label="Toggle project details">
+                            <button class="project-collapse-btn" aria-label="Toggle project details" aria-expanded="true">
                                 <i class="fas fa-chevron-down"></i>
                             </button>
                         </div>
@@ -160,22 +160,26 @@
                         </p>
                         
                         <div class="project-details">
-                            <h4><i class="fas fa-cogs"></i> System Features</h4>
-                            <ul>
-                                <li>Automated data collection with Python-based control software</li>
-                                <li>Standardized testing protocols for repeatability</li>
-                            </ul>
-                            
-                            <h4><i class="fas fa-microchip"></i> Technical Implementation</h4>
-                            <ul>
-                                <li>Custom Python applications for instrument control</li>
-                            </ul>
-                            
-                            <h4><i class="fas fa-external-link-alt"></i> Publications</h4>
-                            <div class="project-links">
-                                <a href="https://doi.org/10.5703/1288284317876" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                                    <i class="fas fa-file-alt"></i> View Extended Abstract
-                                </a>
+                            <div>
+                                <h4><i class="fas fa-cogs"></i> System Features</h4>
+                                <ul>
+                                    <li>Automated data collection with Python-based control software</li>
+                                    <li>Standardized testing protocols for repeatability</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-microchip"></i> Technical Implementation</h4>
+                                <ul>
+                                    <li>Custom Python applications for instrument control</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-external-link-alt"></i> Publications</h4>
+                                <div class="project-links">
+                                    <a href="https://doi.org/10.5703/1288284317876" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                                        <i class="fas fa-file-alt"></i> View Extended Abstract
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         
@@ -233,11 +237,11 @@
                 </div>
                 <p class="footer-affil">School of Engineering Technology<br>Purdue University</p>
                 <p class="footer-copy">&copy; 2025&ndash;<span class="footer-year">2026</span> SEAT-Lab</p>
-                <p class="footer-credit">Site by <a href="https://www.linkedin.com/in/maxchen-cky/" target="_blank" rel="noopener noreferrer">Max Chen</a></p>
+                <p class="footer-credit">Site by Max Chen</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=2026.12.26"></script>
+    <script src="script.js?v=2026.12.26.3"></script>
 </body>
 </html> 

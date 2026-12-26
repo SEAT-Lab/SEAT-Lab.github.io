@@ -11,8 +11,10 @@
 
     function setYearExpanded(section, expanded) {
         const content = section.querySelector('.year-content');
-        const icon = section.querySelector('.toggle-icon');
-        if (!content || !icon) return;
+        if (!content) return;
+
+        section.classList.toggle('expanded', expanded);
+        section.querySelector('.year-header')?.setAttribute('aria-expanded', String(expanded));
 
         if (expanded) {
             // scrollHeight only counts the padding applied so far, so swap in
@@ -25,12 +27,10 @@
                 Math.ceil(content.scrollHeight - currentPadding + finalPadding) + 'px';
             content.style.paddingTop = yearPadding();
             content.style.paddingBottom = yearPadding();
-            icon.style.transform = 'rotate(180deg)';
         } else {
             content.style.maxHeight = '0';
             content.style.paddingTop = '0';
             content.style.paddingBottom = '0';
-            icon.style.transform = 'rotate(0deg)';
         }
     }
 

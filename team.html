@@ -37,25 +37,16 @@
             color: var(--text-primary);
         }
 
-        .page-header {
-            background: linear-gradient(160deg, rgba(142, 111, 62, 0.92) 0%, rgba(26, 26, 26, 0.94) 58%, #111 100%);
+        header {
+            background: #1a1a1a;
             color: white;
-            text-align: center;
-            padding: 4.5rem 1.5rem 2.25rem;
+            text-align: left;
+            padding: calc(60px + 2rem) 1.5rem 1.75rem;
             margin-top: -60px;
-        }
-
-        /* Team member card — used only on this page */
-        .team-member-card {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius-lg);
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            border-top: 3px solid var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
         }
     </style>
-    <link rel="stylesheet" href="styles.css?v=2026.9.25">
+    <link rel="stylesheet" href="styles.css?v=2026.12.26.3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,20 +63,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://seat-lab.github.io/assets/SEATLAB-Site-Banner.png">
     <style>
-        /* ── Page-specific styles ── */
+        /* Only what the shared person cards in styles.css do not cover */
 
-        /* Faculty hero */
         .faculty-hero {
             display: grid;
             grid-template-columns: auto 1fr;
-            gap: 2rem;
+            gap: 1.5rem;
             align-items: start;
-            padding: 1.75rem;
-            background: rgba(255,255,255,0.92);
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius-lg);
-            border-left: 4px solid var(--primary-color);
-            box-shadow: var(--shadow-md);
         }
 
         .faculty-avatar {
@@ -93,217 +77,136 @@
             height: 100px;
             border-radius: 50%;
             background: var(--background-alt);
-            border: 2px solid var(--border-color);
+            border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2.5rem;
             color: var(--primary-color);
-            flex-shrink: 0;
         }
 
-        .faculty-body {}
-
-        .faculty-name {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 0 0 0.15rem;
-        }
-
-        .faculty-title {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin: 0 0 0.75rem;
-        }
-
-        .faculty-bio {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin: 0 0 1rem;
+        .faculty-hero .person-name {
+            font-size: 1.2rem;
         }
 
         .faculty-research-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 1rem;
-        }
-
-        .research-tag {
-            font-size: 0.75rem;
-            padding: 0.2rem 0.55rem;
-            background: rgba(142,111,62,0.1);
-            color: var(--primary-color);
-            border-radius: 10px;
-            font-weight: 500;
-        }
-
-        /* Current members grid */
-        .current-members-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            align-items: start;
-        }
-
-        .member-group {
-            background: rgba(255,255,255,0.88);
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius-lg);
-            padding: 1.25rem;
-            box-shadow: var(--shadow);
-        }
-
-        .member-group-title {
-            font-family: var(--font-display);
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin: 0 0 1rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .member-entry {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .member-entry:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .member-name {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 0 0 0.15rem;
-        }
-
-        .member-role {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            margin: 0 0 0.5rem;
-            line-height: 1.4;
-        }
-
-        .member-bio {
-            font-size: 0.83rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-            margin: 0 0 0.5rem;
-        }
-
-        .member-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        .member-link {
-            display: inline-flex;
-            align-items: center;
             gap: 0.3rem;
-            font-size: 0.75rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            padding: 0.2rem 0.45rem;
-            border: 1px solid rgba(142,111,62,0.3);
-            border-radius: 5px;
-            transition: var(--transition);
+            margin-bottom: 0.65rem;
         }
 
-        .member-link:hover {
-            background: rgba(142,111,62,0.08);
-            border-color: var(--primary-color);
+        .person-info h3 i {
+            margin-right: 0.25rem;
+        }
+
+        .researcher-item .person-description {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Cards in the same row fill to the same height */
+        .researcher-list,
+        .researcher-list > .researcher-item {
+            flex: 1;
+        }
+
+        /* Three people across; someone with a bio gets a full row */
+        @media (min-width: 769px) {
+            .wide-card .researcher-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .wide-card .researcher-item:has(.person-description) {
+                grid-column: 1 / -1;
+            }
         }
 
         /* Former members */
+        .section-intro {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.85rem;
+        }
+
         .former-members-table {
             width: 100%;
             border-collapse: collapse;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
         }
 
         .former-members-table th {
             text-align: left;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-secondary);
+            color: var(--primary-color);
+            font-family: var(--font-display);
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.5rem 0.75rem;
-            border-bottom: 2px solid var(--border-color);
+            padding: 0 1rem 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
         }
 
+        .former-members-table th:nth-child(1) { width: 18%; }
+        .former-members-table th:nth-child(2) { width: 23%; }
+        .former-members-table th:nth-child(3) { width: 34%; }
+
         .former-members-table td {
-            padding: 0.75rem;
-            font-size: 0.875rem;
+            padding: 0.65rem 1rem 0.65rem 0;
             border-bottom: 1px solid var(--border-color);
             vertical-align: top;
         }
 
         .former-members-table tr:last-child td {
             border-bottom: none;
+            padding-bottom: 0;
         }
 
-        .former-members-table tr:hover td {
-            background: var(--background-alt);
+        .former-members-table .person-name {
+            line-height: 1.4;
+            margin-bottom: 0;
         }
 
-        .former-name {
-            font-weight: 600;
-            color: var(--text-primary);
+        .former-members-table td a:not(.person-link) {
+            color: var(--primary-dark);
         }
 
-        .former-degree {
-            color: var(--text-secondary);
-            font-size: 0.82rem;
-        }
-
-        .former-now {
-            color: var(--text-secondary);
-            font-size: 0.82rem;
-        }
-
-        .former-year {
-            color: var(--text-secondary);
-            font-size: 0.82rem;
-            white-space: nowrap;
-        }
-
-        /* Responsive */
         @media (max-width: 968px) {
             .faculty-hero { grid-template-columns: 1fr; }
             .faculty-avatar { display: none; }
-            .current-members-grid { grid-template-columns: 1fr 1fr; }
         }
 
+        /* Phones: one block per person instead of columns */
         @media (max-width: 640px) {
-            .current-members-grid { grid-template-columns: 1fr; }
-            .former-members-table thead { display: none; }
-            .former-members-table td {
-                display: block;
-                padding: 0.4rem 0;
-                border: none;
-            }
+            .former-members-table thead,
+            .former-members-table .no-position { display: none; }
+
             .former-members-table tr {
                 display: block;
                 padding: 0.75rem 0;
                 border-bottom: 1px solid var(--border-color);
             }
+
+            .former-members-table tr:first-child { padding-top: 0; }
+
+            .former-members-table tr:last-child {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            .former-members-table td,
+            .former-members-table tr:last-child td {
+                display: block;
+                padding: 0 0 0.2rem;
+                border: none;
+            }
+
+            .former-members-table .person-links { margin-bottom: 0.35rem; }
         }
     </style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header id="top" class="page-header">
+    <header id="top">
         <div class="header-content">
             <div class="hero-text">
                 <h1>Our Team</h1>
@@ -333,9 +236,6 @@
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
         </div>
-        <div class="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
-        </div>
     </nav>
 
     <div class="nav-overlay"></div>
@@ -346,42 +246,42 @@
         <section id="faculty" class="content-section">
             <h2><i class="fas fa-user-tie"></i> Faculty</h2>
             <div class="section-content">
-                <div class="faculty-hero">
+                <div class="person-card faculty-hero">
                     <div class="faculty-avatar">
                         <i class="fas fa-user"></i>
                     </div>
-                    <div class="faculty-body">
-                        <p class="faculty-name">Dr. Noori Kim</p>
-                        <p class="faculty-title">Assistant Professor · School of Engineering Technology · Purdue University</p>
-                        <p class="faculty-bio">
+                    <div>
+                        <p class="person-name">Dr. Noori Kim</p>
+                        <p class="person-title">Assistant Professor · School of Engineering Technology · Purdue University</p>
+                        <p class="person-description">
                             Dr. Kim earned her PhD in Electrical and Computer Engineering from the University of Illinois Urbana-Champaign and worked as a research fellow at Nanyang Technological University (Singapore). Her multidisciplinary research interests include hearing mechanics, future healthcare applications, MEMS technology, electromagnetics, acoustics, and embedded IoT systems. She leads the Sensor, Electro-Acoustics Technology Laboratory (SEAT-Lab) at Purdue, where the group develops useful sensor technologies in electro-acoustics and beyond—for individuals, communities, and society.
                         </p>
                         <div class="faculty-research-tags">
-                            <span class="research-tag">Hearing Mechanics</span>
-                            <span class="research-tag">Electroacoustics</span>
-                            <span class="research-tag">MEMS</span>
-                            <span class="research-tag">Embedded IoT</span>
-                            <span class="research-tag">Future Healthcare</span>
-                            <span class="research-tag">Acoustofluidics</span>
-                            <span class="research-tag">Electromagnetics</span>
+                            <span class="keyword">Hearing Mechanics</span>
+                            <span class="keyword">Electroacoustics</span>
+                            <span class="keyword">MEMS</span>
+                            <span class="keyword">Embedded IoT</span>
+                            <span class="keyword">Future Healthcare</span>
+                            <span class="keyword">Acoustofluidics</span>
+                            <span class="keyword">Electromagnetics</span>
                         </div>
-                        <div class="member-links">
-                            <a href="mailto:kim4147@purdue.edu" class="member-link">
+                        <div class="person-links">
+                            <a href="mailto:kim4147@purdue.edu" class="person-link">
                                 <i class="fas fa-envelope"></i> kim4147@purdue.edu
                             </a>
-                            <a href="https://polytechnic.purdue.edu/profile/kim4147" target="_blank" rel="noopener noreferrer" class="member-link">
+                            <a href="https://polytechnic.purdue.edu/profile/kim4147" target="_blank" rel="noopener noreferrer" class="person-link">
                                 <i class="fas fa-university"></i> Purdue Profile
                             </a>
-                            <a href="https://www.noorikim.com/" target="_blank" rel="noopener noreferrer" class="member-link">
+                            <a href="https://www.noorikim.com/" target="_blank" rel="noopener noreferrer" class="person-link">
                                 <i class="fas fa-globe"></i> Website
                             </a>
-                            <a href="https://www.linkedin.com/in/noorikim123/" target="_blank" rel="noopener noreferrer" class="member-link">
+                            <a href="https://www.linkedin.com/in/noorikim123/" target="_blank" rel="noopener noreferrer" class="person-link">
                                 <i class="fab fa-linkedin"></i> LinkedIn
                             </a>
-                            <a href="https://orcid.org/0000-0002-1226-5845" target="_blank" rel="noopener noreferrer" class="member-link">
+                            <a href="https://orcid.org/0000-0002-1226-5845" target="_blank" rel="noopener noreferrer" class="person-link">
                                 <i class="fab fa-orcid"></i> ORCID
                             </a>
-                            <a href="https://scholar.google.com/citations?user=SK79ZnoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="member-link">
+                            <a href="https://scholar.google.com/citations?user=SK79ZnoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="person-link">
                                 <i class="fas fa-graduation-cap"></i> Google Scholar
                             </a>
                         </div>
@@ -394,69 +294,73 @@
         <section id="current-members" class="content-section">
             <h2><i class="fas fa-users"></i> Current Members</h2>
             <div class="section-content">
-                <div class="current-members-grid">
+                <div class="people-grid">
 
                     <!-- Graduate Students -->
-                    <div class="member-group">
-                        <p class="member-group-title"><i class="fas fa-graduation-cap"></i> Graduate Students</p>
-
-                        <div class="member-entry">
-                            <p class="member-name">Jundong Li</p>
-                            <p class="member-role">PhD Student in Technology</p>
-                        </div>
-
-                        <div class="member-entry">
-                            <p class="member-name">Parikshit Sah</p>
-                            <p class="member-role">PhD Student in Technology (Co-supervised with Dr. Suranjan Panigrahi)</p>
-                        </div>
-
-                        <div class="member-entry">
-                            <p class="member-name">Suna Ro</p>
-                            <p class="member-role">MS Student in Engineering Technology</p>
-                        </div>
-
-                        <div class="member-entry">
-                            <p class="member-name">Max Chen</p>
-                            <p class="member-role">MS Student in Engineering Technology</p>
-                            <p class="member-bio">Max previously earned a B.S. in Robotics Engineering Technology from Purdue University (May 2025). His research focuses on developing a system for collecting earphone data under various acoustic loads, along with data parsing and visualization.</p>
-                            <div class="member-links">
-                                <a href="https://www.linkedin.com/in/maxchen-cky/" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                                <a href="https://orcid.org/0009-0000-3557-4299" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-orcid"></i> ORCID</a>
+                    <div class="person-card wide-card">
+                        <div class="person-info">
+                            <h3><i class="fas fa-graduation-cap"></i> Graduate Students</h3>
+                            <div class="researcher-list">
+                                <div class="researcher-item">
+                                    <p class="person-name">Jundong Li</p>
+                                    <p class="person-focus">PhD Student in Technology</p>
+                                </div>
+                                <div class="researcher-item">
+                                    <p class="person-name">Parikshit Sah</p>
+                                    <p class="person-focus">PhD Student in Technology (Co-supervised with Dr. Suranjan Panigrahi)</p>
+                                </div>
+                                <div class="researcher-item">
+                                    <p class="person-name">Suna Ro</p>
+                                    <p class="person-focus">MS Student in Engineering Technology</p>
+                                </div>
+                                <div class="researcher-item">
+                                    <p class="person-name">Max Chen</p>
+                                    <p class="person-focus">MS Student in Engineering Technology</p>
+                                    <p class="person-description">Max previously earned a B.S. in Robotics Engineering Technology from Purdue University (May 2025). His research focuses on developing a system for collecting earphone data under various acoustic loads, along with data parsing and visualization.</p>
+                                    <div class="person-links">
+                                        <a href="https://www.linkedin.com/in/maxchen-cky/" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                        <a href="https://orcid.org/0009-0000-3557-4299" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-orcid"></i> ORCID</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Undergraduate Researchers -->
-                    <div class="member-group">
-                        <p class="member-group-title"><i class="fas fa-flask"></i> Undergraduate Researchers</p>
-
-                        <div class="member-entry">
-                            <p class="member-name">Christopher Raymond Morris</p>
-                            <p class="member-role">BS Student in Robotics Engineering Technology</p>
-                        </div>
-
-                        <div class="member-entry">
-                            <p class="member-name">Hongsik Kim</p>
-                            <p class="member-role">BS Student in Professional Flight</p>
+                    <div class="person-card">
+                        <div class="person-info">
+                            <h3><i class="fas fa-flask"></i> Undergraduate Researchers</h3>
+                            <div class="researcher-list">
+                                <div class="researcher-item">
+                                    <p class="person-name">Christopher Raymond Morris</p>
+                                    <p class="person-focus">BS Student in Robotics Engineering Technology</p>
+                                </div>
+                                <div class="researcher-item">
+                                    <p class="person-name">Hongsik Kim</p>
+                                    <p class="person-focus">BS Student in Professional Flight</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Visiting Scholars -->
-                    <div class="member-group">
-                        <p class="member-group-title"><i class="fas fa-plane-arrival"></i> Visiting Scholars</p>
-
-                        <div class="member-entry">
-                            <p class="member-name">Catherine Hae Seung Jeon</p>
-                            <p class="member-role">MS Student · Ewha Womans University, South Korea</p>
-                            <p class="member-bio">Catherine presented domain-adapted ASR work at the Clarity-2025 workshop on hearing devices.</p>
-                            <div class="member-links">
-                                <a href="https://doi.org/10.21437/Clarity.2025-5" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fas fa-file-alt"></i> Clarity 2025</a>
+                    <div class="person-card">
+                        <div class="person-info">
+                            <h3><i class="fas fa-plane-arrival"></i> Visiting Scholars</h3>
+                            <div class="researcher-list">
+                                <div class="researcher-item">
+                                    <p class="person-name">Catherine Hae Seung Jeon</p>
+                                    <p class="person-focus">MS Student · Ewha Womans University, South Korea</p>
+                                    <p class="person-description">Catherine presented domain-adapted ASR work at the Clarity-2025 workshop on hearing devices.</p>
+                                    <div class="person-links">
+                                        <a href="https://doi.org/10.21437/Clarity.2025-5" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fas fa-file-alt"></i> Clarity 2025</a>
+                                    </div>
+                                </div>
+                                <div class="researcher-item">
+                                    <p class="person-name">Jiwoo Hong</p>
+                                    <p class="person-focus">BS Student · Ewha Womans University, South Korea</p>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="member-entry">
-                            <p class="member-name">Jiwoo Hong</p>
-                            <p class="member-role">BS Student · Ewha Womans University, South Korea</p>
                         </div>
                     </div>
 
@@ -468,10 +372,10 @@
         <section id="former-members" class="content-section">
             <h2><i class="fas fa-history"></i> Former Lab Members</h2>
             <div class="section-content">
-                <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+                <p class="section-intro">
                     We are proud of the talented people who have trained and worked at SEAT-Lab and gone on to exciting positions.
                 </p>
-                <div style="overflow-x:auto;">
+                <div class="person-card">
                     <table class="former-members-table">
                         <thead>
                             <tr>
@@ -484,77 +388,77 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span class="former-name">Nicolas Wacyk</span><br>
-                                    <div class="member-links" style="margin-top:0.3rem;">
-                                        <a href="https://linkedin.com/in/nicolas-wacyk/" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                    <span class="person-name">Nicolas Wacyk</span>
+                                    <div class="person-links">
+                                        <a href="https://linkedin.com/in/nicolas-wacyk/" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
                                     </div>
                                 </td>
-                                <td><span class="former-degree">Graduate Researcher</span></td>
-                                <td><span class="former-year">M.S. Engineering Technology, May 2025<br>B.S. Audio Engineering Technology, May 2023</span></td>
-                                <td><span class="former-now">Product Design Engineer · <a href="https://puiaudio.com/" target="_blank" rel="noopener noreferrer">PUI Audio</a></span></td>
+                                <td>Graduate Researcher</td>
+                                <td>M.S. Engineering Technology, May 2025<br>B.S. Audio Engineering Technology, May 2023</td>
+                                <td>Product Design Engineer · <a href="https://puiaudio.com/" target="_blank" rel="noopener noreferrer">PUI Audio</a></td>
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="former-name">Akshat Shrivastava</span><br>
-                                    <div class="member-links" style="margin-top:0.3rem;">
-                                        <a href="https://linkedin.com/in/akshatshrivastava13" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                    <span class="person-name">Akshat Shrivastava</span>
+                                    <div class="person-links">
+                                        <a href="https://linkedin.com/in/akshatshrivastava13" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
                                     </div>
                                 </td>
-                                <td><span class="former-degree">Undergraduate Researcher</span></td>
-                                <td><span class="former-year">B.S. Robotics Engineering Technology, May 2025</span></td>
-                                <td><span class="former-now">Robotics Engineer · <a href="https://foundation.bot" target="_blank" rel="noopener noreferrer">Foundation Robotics</a></span></td>
+                                <td>Undergraduate Researcher</td>
+                                <td>B.S. Robotics Engineering Technology, May 2025</td>
+                                <td>Robotics Engineer · <a href="https://foundation.bot" target="_blank" rel="noopener noreferrer">Foundation Robotics</a></td>
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="former-name">Tobias Yoo</span><br>
-                                    <div class="member-links" style="margin-top:0.3rem;">
-                                        <a href="https://www.linkedin.com/in/tobiyoo" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                    <span class="person-name">Tobias Yoo</span>
+                                    <div class="person-links">
+                                        <a href="https://www.linkedin.com/in/tobiyoo" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
                                     </div>
                                 </td>
-                                <td><span class="former-degree">Undergraduate Researcher</span></td>
-                                <td><span class="former-year">B.S. Electrical &amp; Audio Engineering Technology, May 2024</span></td>
-                                <td><span class="former-now">Embedded Software Engineer · <a href="https://www.baesystems.com/en" target="_blank" rel="noopener noreferrer">BAE Systems</a></span></td>
+                                <td>Undergraduate Researcher</td>
+                                <td>B.S. Electrical &amp; Audio Engineering Technology, May 2024</td>
+                                <td>Embedded Software Engineer · <a href="https://www.baesystems.com/en" target="_blank" rel="noopener noreferrer">BAE Systems</a></td>
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="former-name">Therese B Malinowski</span><br>
-                                    <div class="member-links" style="margin-top:0.3rem;">
-                                        <a href="mailto:tmalinow@purdue.edu" class="member-link"><i class="fas fa-envelope"></i> Email</a>
-                                        <a href="https://www.linkedin.com/in/t-malinowski/" target="_blank" rel="noopener noreferrer" class="member-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                    <span class="person-name">Therese B Malinowski</span>
+                                    <div class="person-links">
+                                        <a href="mailto:tmalinow@purdue.edu" class="person-link"><i class="fas fa-envelope"></i> Email</a>
+                                        <a href="https://www.linkedin.com/in/t-malinowski/" target="_blank" rel="noopener noreferrer" class="person-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
                                     </div>
                                 </td>
-                                <td><span class="former-degree">Graduate Researcher (Co-supervised with Dr. Mark French)</span></td>
-                                <td><span class="former-year">MS Mechanical Engineering Technology</span></td>
-                                <td><span class="former-now">Engineering Consultant · Purdue Technical Assistance Program</span></td>
+                                <td>Graduate Researcher (Co-supervised with Dr. Mark French)</td>
+                                <td>MS Mechanical Engineering Technology</td>
+                                <td>Engineering Consultant · Purdue Technical Assistance Program</td>
                             </tr>
                             <tr>
-                                <td><span class="former-name">Jungjoo You</span></td>
-                                <td><span class="former-degree">Graduate Researcher (Co-supervised with Dr. Zhang)</span></td>
-                                <td><span class="former-year">MS Engineering Technology</span></td>
-                                <td><span class="former-now">—</span></td>
+                                <td><span class="person-name">Jungjoo You</span></td>
+                                <td>Graduate Researcher (Co-supervised with Dr. Zhang)</td>
+                                <td>MS Engineering Technology</td>
+                                <td class="no-position">—</td>
                             </tr>
                             <tr>
                                 <td>
-                                    <span class="former-name">Sabatus Djordje</span><br>
-                                    <div class="member-links" style="margin-top:0.3rem;">
-                                        <a href="mailto:dsabatus@purdue.edu" class="member-link"><i class="fas fa-envelope"></i> Email</a>
+                                    <span class="person-name">Sabatus Djordje</span>
+                                    <div class="person-links">
+                                        <a href="mailto:dsabatus@purdue.edu" class="person-link"><i class="fas fa-envelope"></i> Email</a>
                                     </div>
                                 </td>
-                                <td><span class="former-degree">Visiting Scholar · University of Belgrade</span></td>
-                                <td><span class="former-year">B.S. Electrical Engineering</span></td>
-                                <td><span class="former-now">—</span></td>
+                                <td>Visiting Scholar · University of Belgrade</td>
+                                <td>B.S. Electrical Engineering</td>
+                                <td class="no-position">—</td>
                             </tr>
                             <tr>
-                                <td><span class="former-name">Kevin Kim</span></td>
-                                <td><span class="former-degree">Undergraduate Researcher</span></td>
-                                <td><span class="former-year">B.S. Computer Engineering Technology</span></td>
-                                <td><span class="former-now">—</span></td>
+                                <td><span class="person-name">Kevin Kim</span></td>
+                                <td>Undergraduate Researcher</td>
+                                <td>B.S. Computer Engineering Technology</td>
+                                <td class="no-position">—</td>
                             </tr>
                             <tr>
-                                <td><span class="former-name">Keisuke Alexander Nakamura</span></td>
-                                <td><span class="former-degree">Undergraduate Researcher</span></td>
-                                <td><span class="former-year">B.S. Computer Science</span></td>
-                                <td><span class="former-now">—</span></td>
+                                <td><span class="person-name">Keisuke Alexander Nakamura</span></td>
+                                <td>Undergraduate Researcher</td>
+                                <td>B.S. Computer Science</td>
+                                <td class="no-position">—</td>
                             </tr>
                         </tbody>
                     </table>
@@ -632,11 +536,11 @@
                 </div>
                 <p class="footer-affil">School of Engineering Technology<br>Purdue University</p>
                 <p class="footer-copy">&copy; 2025&ndash;<span class="footer-year">2026</span> SEAT-Lab</p>
-                <p class="footer-credit">Site by <a href="https://www.linkedin.com/in/maxchen-cky/" target="_blank" rel="noopener noreferrer">Max Chen</a></p>
+                <p class="footer-credit">Site by Max Chen</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=2026.12.26"></script>
+    <script src="script.js?v=2026.12.26.3"></script>
 </body>
 </html>

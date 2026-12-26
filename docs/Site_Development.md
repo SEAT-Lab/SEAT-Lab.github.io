@@ -43,7 +43,7 @@ SEAT-Lab.github.io/
 Every public page loads:
 
 - **`styles.css`** — layout, typography, cards, navigation, responsive rules
-- **`script.js`** — mobile menu, smooth scrolling, researcher bio toggles, project card collapse, progress bar, active nav highlighting
+- **`script.js`** — mobile menu, smooth scrolling, researcher bio toggles, project card collapse, active nav highlighting
 
 Additional scripts by page:
 

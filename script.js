@@ -53,28 +53,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Collapsible person cards (e.g. Alumni)
-    document.querySelectorAll('.person-card-toggle').forEach((toggle) => {
-        const card = toggle.closest('.collapsible-card');
-        const expanded = card && !card.classList.contains('collapsed');
-        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        toggle.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const card = this.closest('.collapsible-card');
-            if (!card) return;
-
-            const collapsed = card.classList.toggle('collapsed');
-            this.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        });
-    });
-
-    document.querySelectorAll('.person-card-header').forEach((header) => {
-        header.addEventListener('click', function (e) {
-            if (e.target.closest('.person-card-toggle')) return;
-            const toggle = this.querySelector('.person-card-toggle');
-            if (toggle) toggle.click();
+    // Cards that start closed (Former Lab Members)
+    document.querySelectorAll('.collapsible-card .person-card-header').forEach((header) => {
+        header.addEventListener('click', function () {
+            const collapsed = this.closest('.collapsible-card').classList.toggle('collapsed');
+            this.querySelector('.person-card-toggle').setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         });
     });
 
@@ -90,6 +73,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const expanded = item.classList.toggle('expanded');
             this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+
+            // Former members: one open at a time, so it is clear whose details show
+            const namesList = item.closest('.names-list');
+            if (!expanded || !namesList) return;
+            namesList.querySelectorAll('.researcher-item.expanded').forEach((other) => {
+                if (other === item) return;
+                other.classList.remove('expanded');
+                other.querySelector('.researcher-toggle').setAttribute('aria-expanded', 'false');
+            });
         });
     });
 
@@ -147,19 +139,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 300);
     }
 
-    function updateProgressBar() {
-        const progressBar = document.getElementById('progress-bar');
-        if (!progressBar) return;
-
-        const winScroll =
-            document.body.scrollTop || document.documentElement.scrollTop;
-        const height =
-            document.documentElement.scrollHeight -
-            document.documentElement.clientHeight;
-        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-        progressBar.style.width = scrolled + '%';
-    }
-
     const backToTopBtn = document.querySelector('.back-to-top');
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', function (e) {
@@ -178,11 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (backToTopBtn) {
             backToTopBtn.classList.toggle('visible', window.scrollY > 300);
         }
-
-        updateProgressBar();
     });
-
-    updateProgressBar();
 
     // Multi-page active nav (projects.html / publications.html / news.html)
     (function setActivePageNav() {
@@ -212,7 +187,9 @@ document.addEventListener('DOMContentLoaded', function () {
             isExpanded = !projectCard.classList.contains('collapsed');
         }
 
-        projectCard.setAttribute('aria-expanded', isExpanded.toString());
+        projectCard
+            .querySelector('.project-collapse-btn')
+            ?.setAttribute('aria-expanded', isExpanded.toString());
     }
 
     function initializeProjectCollapseStates() {
@@ -221,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             card.classList.remove('collapsed', 'expanded');
             const isExpanded = window.innerWidth > 768;
-            card.setAttribute('aria-expanded', isExpanded.toString());
+            card.querySelector('.project-collapse-btn')?.setAttribute('aria-expanded', isExpanded.toString());
         });
     }
 
